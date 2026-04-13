@@ -410,7 +410,8 @@ For example you could create a snippet to reuse traefik labels by defining a sni
     {# Extract some information from existing labels, note that this will likely not fit your setup and you will need to adjust this to get the required data #}
     {% set traefik_service = container_name %}
     {% set domain = container_name + ".example.com" %}
-    {% set port = container["Labels"]["traefik.http.services." + traefik_service + ".loadbalancer.server.port"] %}
+    {% set port_key = "traefik.http.services." ~ container_name ~ ".loadbalancer.server.port" %}
+    {% set port = container["Labels"][port_key] %}
 
     {{ container_name }}_http.http.name: {{ container_name }}
     {{ container_name }}_http.http.url: https://{{ domain }}:{{ port }}
